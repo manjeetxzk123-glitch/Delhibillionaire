@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a17">
+  <meta name="description" content="Explore indicative gold and silver reference rates for Delhi NCR and estimate jewellery costs with a simple making-charge and GST calculator.">
+  <title>Delhi Bullion Live | Gold & Silver Reference Rates</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17211d;
+      --muted: #64716b;
+      --green: #14251e;
+      --green-2: #20382e;
+      --gold: #bd8641;
+      --gold-soft: #f7f0e5;
+      --paper: #fbfaf7;
+      --white: #fff;
+      --line: #e8e5de;
+      --shadow: 0 16px 44px rgba(29, 39, 33, .07);
+      --radius: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    .topbar { background: var(--green); color: #fff; }
+    .nav { width: min(1120px, calc(100% - 40px)); min-height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: #e7bd7d; font-size: 19px; }
+    .nav-links { display: flex; gap: 28px; color: #d7dfd9; font-size: .92rem; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .hero { position: relative; overflow: hidden; background: var(--green); color: #fff; }
+    .hero::after { content: ""; position: absolute; width: 520px; height: 520px; right: -110px; top: -290px; border: 1px solid rgba(231,189,125,.18); border-radius: 50%; box-shadow: 0 0 0 55px rgba(231,189,125,.035), 0 0 0 110px rgba(231,189,125,.025); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: auto; padding: 68px 0 78px; }
+    .eyebrow { color: #e7bd7d; text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 750; }
+    h1 { max-width: 760px; margin: 15px 0 14px; font-size: clamp(2.15rem, 5vw, 4.1rem); line-height: 1.08; letter-spacing: -.055em; }
+    .hero-copy { max-width: 670px; margin: 0; color: #d7dfd9; font-size: 1.05rem; }
+    .hero-note { display: inline-flex; align-items: center; gap: 9px; margin-top: 28px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.17); border-radius: 999px; color: #e8eee9; font-size: .83rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #e7bd7d; }
+    main { width: min(1120px, calc(100% - 40px)); margin: -27px auto 0; position: relative; z-index: 2; }
+    .card { padding: clamp(22px, 4vw, 36px); margin-bottom: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 22px; }
+    .section-heading h2, .card h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2; letter-spacing: -.035em; }
+    .section-heading p { max-width: 470px; margin: 7px 0 0; color: var(--muted); font-size: .94rem; }
+    .as-of { flex: 0 0 auto; color: var(--muted); font-size: .8rem; text-align: right; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; }
+    th, td { padding: 15px 17px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: #f7f6f2; color: #59645e; font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; }
+    td { font-size: .95rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fcfbf8; }
+    .metal { font-weight: 700; }
+    .purity { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+    .price { font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap; }
+    .notice { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--gold-soft); color: #655235; font-size: .84rem; }
+    .calculator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr); gap: 32px; align-items: start; }
+    .calculator .intro { margin: 9px 0 24px; color: var(--muted); }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field:first-child { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 7px; color: #46534c; font-size: .84rem; font-weight: 700; }
+    input, select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #dcded8; border-radius: 9px; background: #fff; color: var(--ink); outline: none; }
+    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(189,134,65,.14); }
+    .result { padding: 24px; border-radius: 14px; background: var(--green); color: #fff; }
+    .result h3 { margin: 0 0 18px; color: #e7bd7d; font-size: .94rem; }
+    .result-row { display: flex; justify-content: space-between; gap: 16px; margin: 12px 0; color: #d7dfd9; font-size: .9rem; }
+    .result-row span:last-child { color: #fff; font-variant-numeric: tabular-nums; text-align: right; }
+    .result-total { margin-top: 20px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.2); font-weight: 750; font-size: 1.02rem; }
+    .result-total span:last-child { color: #f1ce96; font-size: 1.25rem; }
+    .small-note { margin: 16px 0 0; color: #c4d0c8; font-size: .76rem; }
+    .locality-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    .locality { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .locality .number { color: var(--gold); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+    .locality h3 { margin: 8px 0; font-size: 1rem; }
+    .locality p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: tip; }
+    .tips li { position: relative; padding: 17px 0 17px 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; counter-increment: tip; }
+    .tips li::before { content: counter(tip, decimal-leading-zero); position: absolute; left: 0; top: 16px; color: var(--gold); font-weight: 800; font-size: .78rem; }
+    .tips strong { color: var(--ink); }
+    .faq { margin-top: 18px; border-top: 1px solid var(--line); }
+    details { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+    footer { margin-top: 56px; padding: 34px 20px; background: var(--green); color: #c4d0c8; text-align: center; font-size: .82rem; }
+    footer p { max-width: 850px; margin: 5px auto; }
+    footer a { color: #e7bd7d; }
+    @media (max-width: 760px) {
+      .nav { width: min(100% - 32px, 1120px); min-height: 66px; }
+      .nav-links { gap: 15px; font-size: .82rem; }
+      .hero-inner, main { width: min(100% - 32px, 1120px); }
+      .hero-inner { padding: 54px 0 63px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .as-of { text-align: left; }
+      .calculator { grid-template-columns: 1fr; gap: 24px; }
+      .locality-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .nav-links a:nth-child(2) { display: none; }
+      .fields, .tips { grid-template-columns: 1fr; }
+      .field:first-child { grid-column: auto; }
+      .card { padding: 21px 17px; }
+      th, td { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">◆</span><span>Delhi Bullion Live</span></a>
+      <div class="nav-links"><a href="#rates">Reference rates</a><a href="#calculator">Bill calculator</a><a href="#guide">Buyer guide</a></div>
+    </nav>
+  </header>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">A clearer view of precious metals</div>
+      <h1>Gold &amp; silver reference rates for Delhi NCR</h1>
+      <p class="hero-copy">Check sample bullion benchmarks and estimate a jewellery bill before you visit a jeweller. Your final price depends on the seller, product, purity and applicable charges.</p>
+      <div class="hero-note"><span class="dot" aria-hidden="true"></span> Sample reference values · Not a live market feed</div>
+    </div>
+  </section>
+  <main>
+    <section class="card" id="rates" aria-labelledby="rates-title">
+      <div class="section-heading">
+        <div><h2 id="rates-title">Indicative metal prices</h2><p>Example prices supplied for this page, shown for illustration. Confirm today's rate with your jeweller before purchasing.</p></div>
+        <div class="as-of">Reference values<br><strong>INR per gram</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Metal &amp; purity</th><th scope="col">1 gram</th><th scope="col">10 grams</th><th scope="col">100 grams / 1 kg</th></tr></thead>
+          <tbody>
+            <tr><td class="metal">24K Gold <span class="purity">99.9% reference</span></td><td class="price" id="g24-1"></td><td class="price" id="g24-10"></td><td class="price" id="g24-100"></td></tr>
+            <tr><td class="metal">22K Gold <span class="purity">916 reference</span></td><td class="price" id="g22-1"></td><td class="price" id="g22-10"></td><td class="price" id="g22-100"></td></tr>
+            <tr><td class="metal">18K Gold <span class="purity">750 reference</span></td><td class="price" id="g18-1"></td><td class="price" id="g18-10"></td><td class="price" id="g18-100"></td></tr>
+            <tr><td class="metal">Silver <span class="purity">999 reference</span></td><td class="price" id="s-1"></td><td class="price" id="s-10"></td><td class="price" id="s-1000"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice"><strong>Important:</strong> These are static sample values, not verified or live market quotes. They exclude seller-specific premiums, GST, making charges and other applicable costs.</p>
+    </section>
+
+    <section class="card" id="calculator" aria-labelledby="calculator-title">
+      <div class="calculator">
+        <div>
+          <h2 id="calculator-title">Jewellery bill estimator</h2>
+          <p class="intro">Adjust the weight and making-charge estimate to see an illustrative total. GST is estimated at 3% of metal value plus making charges.</p>
+          <div class="fields">
+            <div class="field"><label for="purity">Metal purity</label><select id="purity"><option value="gold_22k_1g">22K Gold (916 reference)</option><option value="gold_24k_1g">24K Gold (99.9% reference)</option><option value="gold_18k_1g">18K Gold (750 reference)</option><option value="silver_1g">999 Fine Silver (reference)</option></select></div>
+            <div class="field"><label for="weight">Weight (grams)</label><input id="weight" type="number" value="10" min="0.1" max="100000" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="making">Making charges (%)</label><input id="making" type="number" value="10" min="0" max="100" step="0.5" inputmode="decimal"></div>
+          </div>
+        </div>
+        <aside class="result" aria-live="polite" aria-atomic="true">
+          <h3>Estimated breakdown</h3>
+          <div class="result-row"><span>Base metal value</span><span id="base-val">—</span></div>
+          <div class="result-row"><span>Making charges</span><span id="making-val">—</span></div>
+          <div class="result-row"><span>Estimated GST (3%)</span><span id="gst-val">—</span></div>
+          <div class="result-row result-total"><span>Estimated total</span><span id="total-val">—</span></div>
+          <p class="small-note">This is a simple estimate, not a quotation or tax invoice. Actual tax treatment and the final bill may differ. Ask the seller for an itemised invoice.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="localities-title">
+      <h2 id="localities-title">Delhi NCR bullion &amp; jewellery hubs</h2>
+      <p style="margin:8px 0 0;color:var(--muted)">A quick orientation to some well-known shopping areas. Compare the final itemised price and buyback terms across sellers.</p>
+      <div class="locality-grid">
+        <article class="locality"><span class="number">01 / DELHI</span><h3>Chandni Chowk</h3><p>A long-established market area with bullion and jewellery businesses. Verify the seller, purity, weight and invoice details.</p></article>
+        <article class="locality"><span class="number">02 / DELHI</span><h3>Karol Bagh &amp; South Extension</h3><p>Popular retail destinations for jewellery shopping. Making charges and designs vary by store and item.</p></article>
+        <article class="locality"><span class="number">03 / NCR</span><h3>Noida &amp; Ghaziabad</h3><p>Explore local showrooms and compare quoted rates, product details, service policies and final bills.</p></article>
+      </div>
+    </section>
+
+    <article class="card" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">A practical checklist for gold buyers</h2>
+      <ol class="tips">
+        <li><strong>Check the hallmark.</strong> Look for applicable BIS hallmarking details and verify the HUID through official BIS resources where applicable.</li>
+        <li><strong>Confirm net weight.</strong> Ask for the precious-metal weight separately from stones, enamel or other components.</li>
+        <li><strong>Ask for a price breakdown.</strong> Request the metal rate, weight, making charges, taxes and any other fees as separate line items.</li>
+        <li><strong>Compare final prices.</strong> A lower making-charge percentage alone may not mean a lower final bill; compare the complete quote.</li>
+        <li><strong>Review purchase terms.</strong> Understand exchange, buyback, deductions, returns and warranty conditions before paying.</li>
+        <li><strong>Keep the invoice.</strong> Check that it describes the item, purity, net weight, charges and seller details, and retain it safely.</li>
+      </ol>
+    </article>
+
+    <section class="card" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Are the prices on this page live Delhi rates?</summary><p>No. The displayed amounts are static sample reference values from the supplied design and are not connected to a live market data service. Please confirm current prices directly with a jeweller or a trusted market source.</p></details>
+        <details><summary>How does the bill estimator work?</summary><p>It multiplies the selected sample per-gram rate by the entered weight, adds the chosen making-charge percentage, then estimates GST at 3% on that subtotal. It is an illustration only; your seller's invoice may use different inputs or treatment.</p></details>
+        <details><summary>Does the estimate include stone costs or other fees?</summary><p>No. The estimate does not include stones, wastage, design-specific fees, discounts, seller premiums or other charges. Ask for a complete itemised quotation before buying.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Delhi Bullion Live</strong> · Independent informational page</p>
+    <p>Prices shown are illustrative sample values and are not investment, financial, tax or purchase advice. No live rate feed is connected. Verify all prices, purity and applicable charges with the seller before making a transaction.</p>
+  </footer>
+  <script>
+    (() => {
+      'use strict';
+      // Static example rates from the supplied page; deliberately not presented as live data.
+      const rates = { gold_24k_1g: 13214, gold_22k_1g: 12114, gold_18k_1g: 9914, silver_1g: 175 };
+      const money = value => '₹' + Math.round(value).toLocaleString('en-IN');
+      const setText = (id, value) => { document.getElementById(id).textContent = value; };
+
+      setText('g24-1', money(rates.gold_24k_1g));
+      setText('g24-10', money(rates.gold_24k_1g * 10));
+      setText('g24-100', money(rates.gold_24k_1g * 100));
+      setText('g22-1', money(rates.gold_22k_1g));
+      setText('g22-10', money(rates.gold_22k_1g * 10));
+      setText('g22-100', money(rates.gold_22k_1g * 100));
+      setText('g18-1', money(rates.gold_18k_1g));
+      setText('g18-10', money(rates.gold_18k_1g * 10));
+      setText('g18-100', money(rates.gold_18k_1g * 100));
+      setText('s-1', money(rates.silver_1g));
+      setText('s-10', money(rates.silver_1g * 10));
+      setText('s-1000', money(rates.silver_1g * 1000) + ' (1 kg)');
+
+      const purity = document.getElementById('purity');
+      const weight = document.getElementById('weight');
+      const making = document.getElementById('making');
+      function calculateBill() {
+        const grams = Number(weight.value);
+        const makingPercent = Number(making.value);
+        if (!Number.isFinite(grams) || grams <= 0 || !Number.isFinite(makingPercent) || makingPercent < 0) {
+          ['base-val', 'making-val', 'gst-val', 'total-val'].forEach(id => setText(id, 'Enter valid values'));
+          return;
+        }
+        const base = rates[purity.value] * grams;
+        const makingCost = base * makingPercent / 100;
+        const gst = (base + makingCost) * 0.03;
+        setText('base-val', money(base));
+        setText('making-val', money(makingCost));
+        setText('gst-val', money(gst));
+        setText('total-val', money(base + makingCost + gst));
+      }
+      [purity, weight, making].forEach(input => input.addEventListener('input', calculateBill));
+      [purity, weight, making].forEach(input => input.addEventListener('change', calculateBill));
+      calculateBill();
+    })();
+  </script>
+</body>
+</html>
